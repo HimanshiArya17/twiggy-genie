@@ -1,66 +1,38 @@
-
 # Twiggy Genie
 
-### Order food from any AI assistant over MCP
+### AI-powered food ordering through natural language and MCP
 
+Built for **India AI Open — Round 2, AI Engineer (Build)**.
 
-
-Twiggy Genie is an AI-powered food ordering application built for India AI Open, Round 2 – AI Engineer (Build).
-
-
-
-It combines a FastAPI commerce backend, an MCP server and a LangGraph-powered AI agent to let users discover restaurants, explore menus, manage carts and place orders using natural language.
-
-
+Twiggy Genie combines a FastAPI commerce backend, an MCP server, and a LangGraph-powered AI agent to help users discover restaurants, explore menus, manage carts, and place food orders using natural language.
 
 ## Features
 
-
-
-- User signup, login and JWT authentication.
-
-- User profiles with delivery city, dietary preferences, allergens and budget.
-
+- User signup, login, and JWT authentication.
+- User profiles with delivery city, dietary preferences, allergens, and budget.
 - Restaurant discovery and menu browsing.
-
-- Cart creation, updates and removal.
-
-- Order preview with itemized pricing, taxes, delivery fees and estimated delivery time.
-
+- Cart creation, updates, and removal.
+- Itemized order previews with taxes and delivery fees.
 - Explicit confirmation before order placement.
-
 - Order tracking and cancellation.
-
-- MCP tools for food ordering operations.
-
-- LangGraph conversational AI agent.
-
-- Dietary, allergen, budget and delivery-city validation.
-
-- Evaluation dataset with 40 sample intents.
-
-
+- 11 MCP tools for food-ordering operations.
+- LangGraph conversational AI agent using Groq.
+- Dietary, allergen, budget, and delivery-city validation.
+- Evaluation dataset containing 40 sample intents.
 
 ## Architecture
 
 ```text
 User
   |
-  v
-React Frontend
+React Frontend / Chat
   |
-  v
 FastAPI Commerce Backend
   |
-  +-- Authentication and User Profiles
-  +-- Restaurant and Menu APIs
-  +-- Cart and Order APIs
+Authentication + SQLite Database
   |
-  v
-MCP Server
+MCP Server (11 Tools)
   |
-  v
 LangGraph AI Agent
   |
-  v
-Groq LLM
+Groq (openai/gpt-oss-20b)

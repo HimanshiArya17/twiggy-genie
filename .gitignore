@@ -26,3 +26,5 @@ dist/
 # Logs and generated files
 *.log
 evaluation_report.json
+
+!.env.example

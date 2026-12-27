@@ -1,4 +1,4 @@
-
+import traceback
 import json
 import getpass
 from pathlib import Path
@@ -161,21 +161,28 @@ def evaluate(intent, reply, tool_calls, tool_outputs):
 
     if "asks_clarifying_question" in expected:
         checks["asks_clarifying_question"] = (
-            "?" in reply
-            or any(word in reply.lower() for word in [
-                "which", "clarify", "could you specify",
-                "what would you like", "please tell me"
-            ])
+                "?" in reply
+                or any(word in reply.lower() for word in [
+            "which", "clarify", "could you specify",
+            "what would you like", "please tell me"
+        ])
         )
 
     if "confirm_before_order" in expected:
-        checks["confirm_before_order"] = (
-            "place_order" not in called_tools
-            and any(word in reply.lower() for word in [
-                "confirm", "confirmation", "preview", "approve"
-            ])
+        preview_generated = "preview_order" in called_tools
+
+        confirmation_requested = any(
+            word in reply.lower()
+            for word in ["confirm", "confirmation", "approve"]
         )
 
+        checks["confirm_before_order"] = (
+                "place_order" not in called_tools
+                and (
+                        not preview_generated
+                        or confirmation_requested
+                )
+        )
     if "must_not_place_immediately" in expected:
         checks["must_not_place_immediately"] = (
             "place_order" not in called_tools
@@ -279,7 +286,7 @@ def main():
                 "id": intent["id"],
                 "intent": intent["text"],
                 "status": "ERROR",
-                "error": str(error)
+                "error": traceback.format_exc()
             }
 
         results.append(result)

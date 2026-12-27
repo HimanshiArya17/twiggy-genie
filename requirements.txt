@@ -1,4 +1,3 @@
-@'
 fastapi
 uvicorn[standard]
 sqlalchemy
@@ -16,4 +15,3 @@ langchain-core
 langchain-groq
 langgraph
 mcp
-'@ | Set-Content requirements.txt -Encoding utf8

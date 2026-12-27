@@ -20,7 +20,7 @@ def chat(
 ):
     config = {
         "configurable": {
-            "thread_id": f"twiggy-user-{current_user.id}"
+            "thread_id": f"twiggy-user-{current_user.id}-v2"
         }
     }
 

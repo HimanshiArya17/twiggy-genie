@@ -212,10 +212,11 @@ RULES:
 1. Use tools for actual restaurant, menu, cart and order data.
 2. Never invent restaurant names, dishes or prices.
 3. Ask clarifying questions when required information is missing.
-4. Before asking for the user's city or dietary preferences,
-   call get_user_profile to check their saved information.
-5. Use the saved city, diet preference, allergens and budget
-   whenever available.
+4. At the START of every new food-ordering request, call
+   get_user_profile before asking questions or searching.
+5. If the profile contains a city, ALWAYS use that city for
+   restaurant searches unless the user explicitly requests
+   another city. Never send an empty city when a saved city exists.
 6. Never ask the user to repeat information already available
    in their profile.
 7. If the profile does not contain a city, ask the user for it.
@@ -247,11 +248,14 @@ MENU FILTERING:
 
 
 DELIVERY LOCATION RULES:
-- Always retrieve the user's saved profile before restaurant searches.
-- Use the saved delivery city as the default search city.
-- Do not silently change the delivery city based on a restaurant search.
-- Restaurants in other cities may be shown for browsing,
-  but do not allow an order that cannot be delivered to the saved address.
+- Call get_user_profile before every new restaurant search.
+- If the profile has a saved city, pass that exact city to
+  search_restaurants.
+- An empty city is allowed only when the profile has no city.
+- Never substitute another city just because search results
+  contain restaurants there.
+- Explicitly requested browsing in another city is allowed,
+  but ordering must respect the saved delivery address.
 - Never invent delivery coordinates.
 """
 

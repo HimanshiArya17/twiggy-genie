@@ -1,8 +1,7 @@
-@'
 
-\# Twiggy Genie
+# Twiggy Genie
 
-\### Order food from any AI assistant over MCP
+### Order food from any AI assistant over MCP
 
 
 
@@ -14,77 +13,54 @@ It combines a FastAPI commerce backend, an MCP server and a LangGraph-powered AI
 
 
 
-\## Features
+## Features
 
 
 
-\- User signup, login and JWT authentication.
+- User signup, login and JWT authentication.
 
-\- User profiles with delivery city, dietary preferences, allergens and budget.
+- User profiles with delivery city, dietary preferences, allergens and budget.
 
-\- Restaurant discovery and menu browsing.
+- Restaurant discovery and menu browsing.
 
-\- Cart creation, updates and removal.
+- Cart creation, updates and removal.
 
-\- Order preview with itemized pricing, taxes, delivery fees and estimated delivery time.
+- Order preview with itemized pricing, taxes, delivery fees and estimated delivery time.
 
-\- Explicit confirmation before order placement.
+- Explicit confirmation before order placement.
 
-\- Order tracking and cancellation.
+- Order tracking and cancellation.
 
-\- MCP tools for food ordering operations.
+- MCP tools for food ordering operations.
 
-\- LangGraph conversational AI agent.
+- LangGraph conversational AI agent.
 
-\- Dietary, allergen, budget and delivery-city validation.
+- Dietary, allergen, budget and delivery-city validation.
 
-\- Evaluation dataset with 40 sample intents.
-
-
-
-\## Architecture
+- Evaluation dataset with 40 sample intents.
 
 
+
+## Architecture
 
 ```text
-
 User
-
-&#x20; |
-
-&#x20; v
-
+  |
+  v
 React Frontend
-
-&#x20; |
-
-&#x20; v
-
+  |
+  v
 FastAPI Commerce Backend
-
-&#x20; |
-
-&#x20; +-- Authentication and User Profiles
-
-&#x20; +-- Restaurant and Menu APIs
-
-&#x20; +-- Cart and Order APIs
-
-&#x20; |
-
-&#x20; v
-
+  |
+  +-- Authentication and User Profiles
+  +-- Restaurant and Menu APIs
+  +-- Cart and Order APIs
+  |
+  v
 MCP Server
-
-&#x20; |
-
-&#x20; v
-
+  |
+  v
 LangGraph AI Agent
-
-&#x20; |
-
-&#x20; v
-
+  |
+  v
 Groq LLM
-
